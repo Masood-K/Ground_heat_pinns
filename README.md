@@ -37,6 +37,10 @@ The model followed the measured temperature trends at shallow and intermediate d
 
 Field reference: [Yildiz & Stirling, *Ground heat exchange potential of Green Infrastructure* (2022)](https://doi.org/10.1016/j.geothermics.2022.102351). The paper links to the [associated dataset collection](https://doi.org/10.6084/m9.figshare.c.5312786); the data is not bundled here.
 
+## Score paired predictions against measurements
+
+The [validation guide](validation/README.md) shows how to calculate MAE, RMSE, and R² from a paired CSV and plot the residuals by depth. The included sample is **synthetic** so the evaluator can be run without sharing field data or model checkpoints. This checks an existing set of predictions; it does not recreate the thesis run.
+
 ## Research archive
 
 [**Browse the archived notebook guide**](notebooks/archive/README.md) to see how the work progressed from initial heat-source examples to moisture-dependent and longer-duration simulations. All eight original notebooks, including their saved outputs, are preserved. For bookmarks that use the previous paths, see the [layout before streamlining](https://github.com/Masood-K/Ground_heat_pinns/tree/3b543e43364f47ce15a9667ce1cc58a99e972140).
