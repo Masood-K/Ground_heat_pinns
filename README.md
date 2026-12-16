@@ -10,9 +10,9 @@ I built a PyTorch model that predicts soil temperature from depth and time. The 
 
 ## See what the model predicts
 
-![Predicted soil temperature over 72 hours at four depths; the strongest heating is at 0.85 m, closest to the internal heat source.](assets/soil-temperature-demo.png)
+![Thesis Figure 3.4: predicted soil temperature at four depths during a 456-hour heating experiment.](notebooks/thesis/figures/figure-3-4-temperature-over-time.png)
 
-*Saved prediction from the [72-hour notebook example](notebooks/archive/case-06-i.ipynb). The curves show simulated temperatures, not Newcastle field measurements.*
+*Thesis Figure 3.4: simulated temperatures during three heating periods (50 W, 30 W and 10 W). [See the six saved thesis plots and the notebooks behind them](notebooks/thesis/README.md). These are not field measurements.*
 
 ## Where to start
 
@@ -20,7 +20,8 @@ I built a PyTorch model that predicts soil temperature from depth and time. The 
 | --- | --- |
 | See how the model works and run it | [Run the soil-temperature demo](notebooks/start-here.ipynb). Choose a constant or daily-varying surface temperature. No data file or saved weights are needed. |
 | Check predictions against measurements | [Compare temperatures](validation/README.md). Run the evaluator on its synthetic example or supply your own paired results. |
-| Browse the original experiments | [Read the experiment guide](notebooks/archive/README.md). It explains what each case was for, so you don't have to guess from the filenames. |
+| Explore the thesis experiments | [See the 456-hour and 72-hour simulations](notebooks/thesis/README.md), with three notebooks and six matching thesis plots. |
+| Browse the earlier development experiments | [Read the experiment guide](notebooks/archive/README.md). It explains what each case was for, so you don't have to guess from the filenames. |
 
 <details>
 <summary><strong>Run the demo on your computer</strong></summary>
