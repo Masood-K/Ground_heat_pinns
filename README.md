@@ -1,8 +1,8 @@
 # Ground Heat PINNs
 
-**A physics-informed neural network for heat transfer in layered soil**
+![Ground Heat PINNs. Schematic of the 456-hour simulation showing the soil layer interface at 0.15 m and the heater at 0.85 m.](assets/ground-heat-overview.svg)
 
-Peerulla Masood Khan Patan · RWTH Aachen University research project · October 2025
+**Peerulla Masood Khan Patan** · RWTH Aachen University · October 2025
 
 I built a PyTorch model that predicts soil temperature from depth and time using the heat equation and initial and boundary conditions. I used it to study how a shallow ground heat exchanger warms different soil layers.
 

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="380" viewBox="0 0 1000 380" role="img" aria-labelledby="title description">
+  <title id="title">Ground heat across two soil layers</title>
+  <desc id="description">Schematic of the 456-hour stepped-heating simulation. The model extends from the surface to 0.95 meters. The boundary between the two soil layers is at 0.15 meters, and the heater is centered at 0.85 meters.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#122434"/><stop offset="1" stop-color="#213942"/></linearGradient>
+    <linearGradient id="soil" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ad7860"/><stop offset="1" stop-color="#624037"/></linearGradient>
+    <radialGradient id="warmth"><stop stop-color="#ffb157" stop-opacity=".85"/><stop offset="1" stop-color="#ffb157" stop-opacity="0"/></radialGradient>
+    <pattern id="dotted" width="19" height="17" patternUnits="userSpaceOnUse"><circle cx="4" cy="5" r="1.25" fill="#fff5df" opacity=".19"/><circle cx="13" cy="13" r="1" fill="#fff5df" opacity=".12"/></pattern>
+    <clipPath id="column"><rect x="586" y="106" width="191" height="220" rx="6"/></clipPath>
+  </defs>
+  <rect x="0" y="0" width="1000" height="380" rx="24" fill="url(#background)"/>
+  <rect x="1" y="1" width="998" height="378" rx="23" fill="none" stroke="#69818b" stroke-opacity=".55" stroke-width="2"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <text x="54" y="66" fill="#8addcf" font-size="16" font-weight="700" letter-spacing="2.2">PHYSICS-INFORMED MACHINE LEARNING</text>
+    <text x="51" y="136" fill="#fbf8ee" font-size="57" font-weight="750">Ground heat</text>
+    <text x="51" y="200" fill="#fbf8ee" font-size="57" font-weight="750">across soil layers</text>
+    <text x="55" y="248" fill="#d0e0e0" font-size="23">Predicting temperature with PyTorch</text>
+    <text x="55" y="279" fill="#d0e0e0" font-size="23">and the heat equation.</text>
+    <line x1="55" x2="498" y1="309" y2="309" stroke="#648085" stroke-opacity=".7"/>
+    <text x="55" y="342" fill="#9dbbc0" font-size="16">RESEARCH PROJECT · RWTH AACHEN UNIVERSITY</text>
+
+    <rect x="550" y="28" width="421" height="324" rx="18" fill="#13252c" stroke="#486369"/>
+    <circle cx="585" cy="66" r="4" fill="#ffb157"/>
+    <text x="600" y="72" fill="#f3e7d6" font-size="17" font-weight="700" letter-spacing="1">456-HOUR CASE · MODEL SCHEMATIC</text>
+    <g clip-path="url(#column)">
+      <rect x="586" y="106" width="191" height="35" fill="#c69d75"/>
+      <rect x="586" y="141" width="191" height="185" fill="url(#soil)"/>
+      <rect x="586" y="106" width="191" height="220" fill="url(#dotted)"/>
+      <ellipse cx="682" cy="303" rx="104" ry="76" fill="url(#warmth)"/>
+      <g fill="none" stroke="#ffd091" stroke-width="1.7" opacity=".63">
+        <path d="M624 282 Q681 241 739 282"/>
+        <path d="M638 291 Q682 261 725 291"/>
+        <path d="M653 298 Q682 280 711 298"/>
+      </g>
+      <rect x="658" y="300" width="46" height="6" rx="3" fill="#ffe2a6"/>
+      <path d="M658 303H704" stroke="#ffb55f" stroke-width="2"/>
+    </g>
+    <rect x="586" y="106" width="191" height="220" rx="6" fill="none" stroke="#efd5b8" stroke-opacity=".7"/>
+    <g fill="none" stroke-width="1.5">
+      <path d="M586 106H797" stroke="#9be3d3" stroke-width="2.4"/>
+      <path d="M586 141H797" stroke="#e9c2a6" stroke-dasharray="4 4"/>
+      <path d="M707 303H797" stroke="#ffb55f"/>
+      <path d="M777 326H797" stroke="#adbbb7"/>
+    </g>
+    <g fill="#e1edeb" font-size="15">
+      <text x="805" y="111">Surface · 0 m</text>
+      <text x="805" y="146" font-size="14">Layer interface · 0.15 m</text>
+      <text x="805" y="308" fill="#ffe2a6" font-weight="700">Heater · 0.85 m</text>
+      <text x="805" y="331">Base · 0.95 m</text>
+    </g>
+  </g>
+</svg>
