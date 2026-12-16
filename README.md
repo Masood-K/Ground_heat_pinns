@@ -8,9 +8,16 @@ I developed a physics-informed neural network (PINN) in PyTorch to predict how t
 
 ## Start here
 
-Open [Ground Heat Case 6 I](notebooks/case-06-i.ipynb) and scroll to **Soil temperature vs time at multiple depths** to see a saved prediction plot. This notebook runs a 72-hour example with stepped internal heating and a constant surface temperature. It trains from scratch and does not load a saved checkpoint. [Case 6 II](notebooks/case-06-ii.ipynb) adds a sinusoidal surface temperature.
+Open [**the guided experiment**](notebooks/start-here.ipynb). One notebook now runs both 72-hour Case 6 examples: a constant or a daily sinusoidal surface temperature. It trains from scratch and plots temperature at four depths. No checkpoint or field dataset is needed.
 
-These are example simulations, **not** the Newcastle field-validation workflow. The thesis also reports longer heating schedules; the 72-hour notebook is not an exact reproduction of those runs.
+```bash
+python -m pip install -r requirements.txt
+jupyter lab notebooks/start-here.ipynb
+```
+
+Set `CASE` to `"6-I"` or `"6-II"`, then run all cells. Use `"smoke"` for a two-update check, `"quick"` for a short demonstration, or `"original"` for the archived case's training budget and sample counts. The two original cases also use different boundary-loss weights; they are not a controlled comparison of the surface condition alone. None of these presets reproduces the Newcastle field-validation workflow.
+
+To see a saved prediction plot without running anything, open [the original Case 6 I](notebooks/archive/case-06-i.ipynb) and scroll to **Soil temperature vs time at multiple depths**.
 
 ## What the model does
 
@@ -30,15 +37,9 @@ The model followed the measured temperature trends at shallow and intermediate d
 
 Field reference: [Yildiz & Stirling, *Ground heat exchange potential of Green Infrastructure* (2022)](https://doi.org/10.1016/j.geothermics.2022.102351). The paper links to the [associated dataset collection](https://doi.org/10.6084/m9.figshare.c.5312786); the data is not bundled here.
 
-## Notebook index
+## Research archive
 
-The notebooks use consistent filenames; case numbers are unchanged. For references that use earlier filenames, see the [original notebook layout](https://github.com/Masood-K/Ground_heat_pinns/tree/f68cf84e6077936bf74b68ebae51231ad1cb6fd5).
-
-- **Start here:** [Case 6 I](notebooks/case-06-i.ipynb) and [Case 6 II](notebooks/case-06-ii.ipynb) for stepped internal heating and a comparison of constant and sinusoidal surface conditions.
-- **Other examples:** [Ground heat](notebooks/ground-heat.ipynb), [Case 5](notebooks/case-05.ipynb), [Case 5 II](notebooks/case-05-ii.ipynb), and [Sinusoidal heating](notebooks/sinusoidal-heating.ipynb).
-- **Checkpoint-based experiments:** [Case 7](notebooks/case-07.ipynb) and [Case 8](notebooks/case-08.ipynb). These notebooks reference local checkpoints that are not bundled in the repository.
-
-To explore the from-scratch example, open Case 6 I in Jupyter with Python, PyTorch, NumPy, and Matplotlib. The repository does not currently pin dependency versions.
+[**Browse the archived notebook guide**](notebooks/archive/README.md) to see how the work progressed from initial heat-source examples to moisture-dependent and longer-duration simulations. All eight original notebooks, including their saved outputs, are preserved. For bookmarks that use the previous paths, see the [layout before streamlining](https://github.com/Masood-K/Ground_heat_pinns/tree/3b543e43364f47ce15a9667ce1cc58a99e972140).
 
 ## Robotics & AI context
 
