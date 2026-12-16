@@ -1,20 +1,27 @@
 # Ground Heat PINNs
 
-![Ground Heat PINNs. Schematic of the 456-hour simulation showing the soil layer interface at 0.15 m and the heater at 0.85 m.](assets/ground-heat-overview.svg)
+**A PyTorch model for heat transfer in layered soil**  
+Peerulla Masood Khan Patan · RWTH Aachen University research project
 
-**Peerulla Masood Khan Patan** · RWTH Aachen University · October 2025
+**0.73 °C mean absolute error** against Newcastle field measurements, as [reported in the thesis](#field-validation-reported-in-the-thesis).
 
-I built a PyTorch model that predicts soil temperature from depth and time using the heat equation and initial and boundary conditions. I used it to study how a shallow ground heat exchanger warms different soil layers.
+[View all six thesis figures](notebooks/thesis/README.md) · [Run the starter notebook](notebooks/start-here.ipynb) · [See the model schematic](assets/ground-heat-overview.svg)
 
-**[Explore the six thesis figures](notebooks/thesis/README.md)** · **[Open the quick demo](notebooks/start-here.ipynb)** · **[Read the field validation](#field-validation-reported-in-the-thesis)**
+[![Figure 3.4: simulated soil temperatures at four depths during the 456-hour heating experiment.](notebooks/thesis/figures/figure-3-4-temperature-over-time.png)](notebooks/thesis/README.md#set-i-case-2)
 
-## Heating layered soil over 456 hours
+*The red line tracks 0.85 m depth, closest to the heater. The shaded periods mark 50 W, 30 W and 10 W inputs. These curves are simulation results; the field error above comes from a separate validation run.*
 
-![Simulated soil temperatures at four depths over 456 hours. The largest temperature rise occurs at 0.85 m, near the heater.](notebooks/thesis/figures/figure-3-4-temperature-over-time.png)
+## Three experiments, six figures
 
-*Figure 3.4 · Set I, Case 2. Orange bands mark the 50 W, 30 W and 10 W heating periods. The curves are simulated temperatures, not field measurements.*
+| Experiment | Results | Code |
+| :--- | :--- | :--- |
+| **456 h** · Three heating levels | [Figures 3.3–3.4](notebooks/thesis/README.md#set-i-case-2) | [Set I · Case 2](notebooks/thesis/set-i-case-2-stepped-heating.ipynb) |
+| **72 h** · Constant surface temperature | [Figures 3.7–3.8](notebooks/thesis/README.md#set-ii-case-1) | [Set II · Case 1](notebooks/thesis/set-ii-case-1-constant-surface.ipynb) |
+| **72 h** · Daily-varying surface temperature | [Figures 3.9–3.10](notebooks/thesis/README.md#set-ii-case-2) | [Set II · Case 2](notebooks/thesis/set-ii-case-2-daily-surface.ipynb) |
 
-The strongest warming is at **0.85 m**, near the heater. Closer to the surface, the daily temperature cycle is more visible. [See the final temperature-by-depth plot and the notebook for this case.](notebooks/thesis/README.md#set-i-case-2)
+## What the model does
+
+The network predicts temperature from depth and time. Its training loss penalizes violations of the heat equation and the initial and boundary conditions. This is the thermal component of a proposed multiphysics model; it does not jointly solve for unsaturated water flow.
 
 ## Field validation reported in the thesis
 
@@ -26,25 +33,11 @@ Source: Section 3.2 of my research project thesis, *Multi-Physics Informed Neura
 
 Field reference: [Yildiz & Stirling, *Ground heat exchange potential of Green Infrastructure* (2022)](https://doi.org/10.1016/j.geothermics.2022.102351) · [Associated dataset collection](https://doi.org/10.6084/m9.figshare.c.5312786)
 
-## Explore the code
-
-- [Thesis notebooks and figures](notebooks/thesis/README.md): three experiments, with a direct link from each plot to its notebook.
-- [Quick demo](notebooks/start-here.ipynb): run a 72-hour example without external data or saved weights.
-- [Temperature evaluator](validation/README.md): compare paired temperatures with the included synthetic example or your own data.
-- [Earlier research notebooks](notebooks/archive/README.md): eight historical notebooks and their saved outputs.
-
-<details>
-<summary>Setup and model scope</summary>
+## Try it locally
 
 ```bash
 python -m pip install -r requirements.txt
 jupyter lab notebooks/start-here.ipynb
 ```
 
-Leave `PRESET = "quick"` for the starter demo. Use `"smoke"` for a two-update check or `"original"` for the archived case's training settings.
-
-The thesis uses measured water content to prescribe moisture-dependent thermal properties. This is the thermal component of a proposed multiphysics model; it does not solve unsaturated flow jointly with heat transfer. Some public notebooks use prescribed time-varying diffusivity instead. The thesis and its field data are not bundled here. This research project is separate from my XPBD master's thesis.
-
-</details>
-
-[Portfolio](https://masood-patan.vercel.app) · [GitHub profile](https://github.com/Masood-K)
+The starter notebook runs without external data or checkpoints. For separate tools and earlier work, see the [temperature evaluator](validation/README.md) and [research archive](notebooks/archive/README.md).
