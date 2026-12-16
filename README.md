@@ -8,7 +8,7 @@ I developed a physics-informed neural network (PINN) in PyTorch to predict how t
 
 ## Start here
 
-Open [Ground Heat Case 6 I](Ground_heat_case_6_I.ipynb) and scroll to **Soil temperature vs time at multiple depths** to see a saved prediction plot. This notebook runs a 72-hour example with stepped internal heating and a constant surface temperature. It trains from scratch and does not load a saved checkpoint. [Case 6 II](Ground_heat_case_6_II.ipynb) adds a sinusoidal surface temperature.
+Open [Ground Heat Case 6 I](notebooks/case-06-i.ipynb) and scroll to **Soil temperature vs time at multiple depths** to see a saved prediction plot. This notebook runs a 72-hour example with stepped internal heating and a constant surface temperature. It trains from scratch and does not load a saved checkpoint. [Case 6 II](notebooks/case-06-ii.ipynb) adds a sinusoidal surface temperature.
 
 These are example simulations, **not** the Newcastle field-validation workflow. The thesis also reports longer heating schedules; the 72-hour notebook is not an exact reproduction of those runs.
 
@@ -32,9 +32,11 @@ Field reference: [Yildiz & Stirling, *Ground heat exchange potential of Green In
 
 ## Notebook index
 
-- **Start here:** [Case 6 I](Ground_heat_case_6_I.ipynb) and [Case 6 II](Ground_heat_case_6_II.ipynb) for stepped internal heating and a comparison of constant and sinusoidal surface conditions.
-- **Other examples:** [Ground heat](Ground_heat.ipynb), [Case 5](Ground_heat-Case5.ipynb), [Case 5 II](Ground_heat-Case5-II.ipynb), and [Sinusoidal heating](Ground_heat_sine.ipynb).
-- **Checkpoint-based experiments:** [Case 7](Ground_heat_case_7.ipynb) and [Case 8](Ground_heat_case_8.ipynb). These notebooks reference local checkpoints that are not bundled in the repository.
+The notebooks use consistent filenames; case numbers are unchanged. For references that use earlier filenames, see the [original notebook layout](https://github.com/Masood-K/Ground_heat_pinns/tree/f68cf84e6077936bf74b68ebae51231ad1cb6fd5).
+
+- **Start here:** [Case 6 I](notebooks/case-06-i.ipynb) and [Case 6 II](notebooks/case-06-ii.ipynb) for stepped internal heating and a comparison of constant and sinusoidal surface conditions.
+- **Other examples:** [Ground heat](notebooks/ground-heat.ipynb), [Case 5](notebooks/case-05.ipynb), [Case 5 II](notebooks/case-05-ii.ipynb), and [Sinusoidal heating](notebooks/sinusoidal-heating.ipynb).
+- **Checkpoint-based experiments:** [Case 7](notebooks/case-07.ipynb) and [Case 8](notebooks/case-08.ipynb). These notebooks reference local checkpoints that are not bundled in the repository.
 
 To explore the from-scratch example, open Case 6 I in Jupyter with Python, PyTorch, NumPy, and Matplotlib. The repository does not currently pin dependency versions.
 
