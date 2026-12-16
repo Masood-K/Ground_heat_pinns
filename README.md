@@ -8,11 +8,13 @@ I built a PyTorch model that predicts soil temperature from depth and time. The 
 
 **Thesis result:** The model had a **mean absolute temperature error of 0.73 °C** against measurements from a Newcastle field experiment. [See the validation details below](#field-validation-reported-in-the-thesis).
 
-## See what the model predicts
+[View the six thesis plots](notebooks/thesis/README.md) · [Run the quick demo](notebooks/start-here.ipynb) · [Read the field validation](#field-validation-reported-in-the-thesis)
+
+## A 456-hour heating experiment
 
 ![Thesis Figure 3.4: predicted soil temperature at four depths during a 456-hour heating experiment.](notebooks/thesis/figures/figure-3-4-temperature-over-time.png)
 
-*Thesis Figure 3.4: simulated temperatures during three heating periods (50 W, 30 W and 10 W). [See the six saved thesis plots and the notebooks behind them](notebooks/thesis/README.md). These are not field measurements.*
+*Thesis Figure 3.4. The orange shading marks three heating periods (50 W, 30 W and 10 W). The lines are model predictions at four depths. [See the matching depth profile and notebook](notebooks/thesis/README.md#set-i-case-2).*
 
 ## Where to start
 
